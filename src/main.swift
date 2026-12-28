@@ -386,6 +386,10 @@ final class ReaderWindowController: NSWindowController, NSToolbarDelegate, PDFVi
 // MARK: - App
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    // True from the start-up Open panel until its files are on screen. The panel counts as a window,
+    // so without this its closing looked like "last window closed" and Pagelight quit before the file opened.
+    private var choosing = false
+
     func applicationWillFinishLaunching(_ n: Notification) {
         _ = NSDocumentController.shared
         NSApp.mainMenu = buildMenu()
@@ -395,18 +399,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let dc = NSDocumentController.shared
             guard dc.documents.isEmpty else { return }
             // Opened without a file: ask for one, and quit if the panel is cancelled.
+            self.choosing = true
             dc.beginOpenPanel { urls in
                 guard let urls = urls, !urls.isEmpty else {
+                    self.choosing = false
                     if dc.documents.isEmpty { NSApp.terminate(nil) }
                     return
                 }
-                for u in urls { dc.openDocument(withContentsOf: u, display: true) { _, _, _ in } }
+                var left = urls.count
+                for u in urls {
+                    dc.openDocument(withContentsOf: u, display: true) { _, _, error in
+                        if let error = error { NSApp.presentError(error) }
+                        left -= 1
+                        guard left == 0 else { return }
+                        self.choosing = false
+                        if dc.documents.isEmpty { NSApp.terminate(nil) }
+                    }
+                }
             }
         }
     }
     func applicationShouldOpenUntitledFile(_ s: NSApplication) -> Bool { false }
     // Quit when the last PDF window is closed, so the Dock icon does not linger.
-    func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { true }
+    func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { !choosing }
     func applicationShouldHandleReopen(_ s: NSApplication, hasVisibleWindows v: Bool) -> Bool {
         if !v { NSDocumentController.shared.openDocument(nil) }
         return false
