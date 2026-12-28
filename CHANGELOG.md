@@ -6,6 +6,17 @@ Dates are when the change went live on my Mac. The code came to GitHub on 12 Dec
 
 ---
 
+## v1.1.1 · 28 Dec 2026 · Opening a file from the app itself
+
+### Fixed
+- **Pagelight quit instead of opening the file.**
+  Noticed: starting Pagelight on its own and choosing a PDF in its Open window closed the app. Opening a PDF from Finder worked.
+  Cause: v1.0.1 made Pagelight quit when its last window closes, and the Open window counted as that last window.
+  Fix: it now waits until the chosen file is on screen. If a file cannot be opened, it says why.
+
+### Added
+- Pictures of the app in the README.
+
 ## v1.1 · 12 Dec 2026 · Filling in forms
 `2dfd24b`
 
