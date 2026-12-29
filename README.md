@@ -1,4 +1,4 @@
-# Pagelight
+# Pagelight: lightweight PDF reader and form filler for Mac
 
 Copyright (c) 2026 Ali Razavi. All rights reserved. Owned and controlled solely by Ali Razavi. Terms: see LICENSE.
 
@@ -27,6 +27,10 @@ The PDF reader I had was very slow, just to show a file. I only need three thing
 `./build.sh` (needs only the Swift command line tools) → installs `/Applications/Pagelight.app`. `./build.sh --no-install` only builds. Reader code: `src/main.swift`; writing code: `src/writing.swift`.
 
 Version history: [the changelog below](#changelog).
+
+## About the author
+
+Built by **Ali Razavi**, an AI implementation and customer success specialist working with voice AI and AI agents. More of my apps are on [my GitHub profile](https://github.com/kalrazavi), and you can find me on [LinkedIn](https://www.linkedin.com/in/ali-razavi-k/).
 
 ## Changelog
 Every version of Pagelight and every problem I found and had fixed. I used each build on my own PDFs, found what was wrong, worked out what it should do instead, and had it fixed. Each entry lists what I noticed, why it happened, and what changed.
